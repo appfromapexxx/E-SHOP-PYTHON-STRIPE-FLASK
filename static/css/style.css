@@ -1,0 +1,623 @@
+/* ========================================
+   Nike E-Shop - Modern Premium Styles
+   ======================================== */
+
+/* CSS Variables - Color Palette */
+:root {
+    --nike-black: #111111;
+    --nike-white: #ffffff;
+    --nike-gray-light: #f5f5f5;
+    --nike-gray: #757575;
+    --nike-gray-dark: #1a1a1a;
+    --nike-red: #fa5400;
+    --nike-orange: #ff6b35;
+    --nike-gradient: linear-gradient(135deg, #fa5400 0%, #ff6b35 50%, #ffa726 100%);
+    --nike-gradient-dark: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.12);
+    --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.16);
+    --shadow-glow: 0 0 30px rgba(250, 84, 0, 0.3);
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Global Styles */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Helvetica Neue', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    color: var(--nike-black);
+    background: var(--nike-white);
+    overflow-x: hidden;
+}
+
+/* Animated Background Gradient */
+.hero-gradient {
+    background: linear-gradient(-45deg, #111111, #1a1a1a, #fa5400, #ff6b35);
+    background-size: 400% 400%;
+    animation: gradientFlow 15s ease infinite;
+}
+
+@keyframes gradientFlow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background: var(--nike-gradient);
+    border-radius: 2px;
+}
+
+/* Premium Buttons */
+.btn-nike {
+    position: relative;
+    padding: 14px 32px;
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+    z-index: 1;
+}
+
+.btn-nike::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--nike-gradient);
+    z-index: -1;
+    transition: var(--transition-smooth);
+    opacity: 0;
+}
+
+.btn-nike-primary {
+    background: var(--nike-black);
+    color: var(--nike-white);
+}
+
+.btn-nike-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-nike-primary:hover::before {
+    opacity: 1;
+}
+
+.btn-nike-outline {
+    background: transparent;
+    color: var(--nike-black);
+    border: 2px solid var(--nike-black);
+}
+
+.btn-nike-outline:hover {
+    background: var(--nike-black);
+    color: var(--nike-white);
+    transform: translateY(-3px);
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    box-shadow: var(--shadow-md);
+}
+
+/* Product Cards - Premium Style */
+.product-card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--nike-white);
+    transition: var(--transition-smooth);
+    box-shadow: var(--shadow-sm);
+}
+
+.product-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: var(--shadow-lg);
+}
+
+.product-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--nike-gradient);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: var(--transition-smooth);
+}
+
+.product-card:hover::after {
+    transform: scaleX(1);
+}
+
+.product-card img {
+    width: 100%;
+    height: auto;
+    transition: var(--transition-smooth);
+}
+
+.product-card:hover img {
+    transform: scale(1.08);
+}
+
+.product-info {
+    padding: 20px;
+    background: var(--nike-white);
+}
+
+.product-name {
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 4px;
+}
+
+.product-price {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--nike-red);
+}
+
+.product-category {
+    font-size: 0.875rem;
+    color: var(--nike-gray);
+}
+
+/* Navigation - Premium Glass Effect */
+.navbar-premium {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+    transition: var(--transition-smooth);
+}
+
+.navbar-premium.scrolled {
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.12);
+}
+
+.nav-link-premium {
+    position: relative;
+    padding: 8px 16px;
+    font-weight: 500;
+    color: var(--nike-black);
+    transition: var(--transition-fast);
+}
+
+.nav-link-premium::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--nike-gradient);
+    transition: var(--transition-smooth);
+    transform: translateX(-50%);
+}
+
+.nav-link-premium:hover::after {
+    width: 100%;
+}
+
+.nav-link-premium:hover {
+    color: var(--nike-red);
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hero-content {
+    text-align: center;
+    z-index: 2;
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    animation: fadeInUp 1s ease-out;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    max-width: 600px;
+    margin: 24px auto;
+    opacity: 0.8;
+    animation: fadeInUp 1s ease-out 0.2s both;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* Scroll Reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Promo Banner */
+.promo-banner {
+    background: var(--nike-gradient);
+    color: var(--nike-white);
+    padding: 12px 0;
+    text-align: center;
+    font-weight: 500;
+    animation: shimmer 3s linear infinite;
+    background-size: 200% 100%;
+}
+
+.promo-banner a {
+    color: var(--nike-white);
+    text-decoration: underline;
+    font-weight: 700;
+}
+
+/* Video Section */
+.video-section {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    margin: 40px auto;
+    max-width: 1200px;
+}
+
+.video-section::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: var(--nike-gradient);
+    z-index: -1;
+    border-radius: 26px;
+}
+
+/* Feature Cards */
+.feature-card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    cursor: pointer;
+}
+
+.feature-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-smooth);
+}
+
+.feature-card:hover img {
+    transform: scale(1.1);
+}
+
+.feature-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 30px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    color: var(--nike-white);
+    transform: translateY(20px);
+    opacity: 0;
+    transition: var(--transition-smooth);
+}
+
+.feature-card:hover .feature-overlay {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Footer - Premium Dark */
+.footer-premium {
+    background: var(--nike-gradient-dark);
+    color: var(--nike-white);
+    padding: 60px 0 30px;
+}
+
+.footer-title {
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.footer-link {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: var(--transition-fast);
+    display: block;
+    padding: 4px 0;
+}
+
+.footer-link:hover {
+    color: var(--nike-red);
+    transform: translateX(5px);
+}
+
+.social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    margin-right: 12px;
+    transition: var(--transition-smooth);
+}
+
+.social-icon:hover {
+    background: var(--nike-gradient);
+    transform: translateY(-5px) rotate(5deg);
+}
+
+.social-icon svg {
+    fill: var(--nike-white);
+}
+
+/* Floating Action Button */
+.fab-cart {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--nike-gradient);
+    color: var(--nike-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: var(--shadow-glow);
+    z-index: 1000;
+    transition: var(--transition-smooth);
+}
+
+.fab-cart:hover {
+    transform: scale(1.1) rotate(10deg);
+    box-shadow: 0 0 50px rgba(250, 84, 0, 0.5);
+}
+
+/* Loading Skeleton */
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 8px;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--nike-gray-light);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--nike-gradient);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--nike-red);
+}
+
+/* Selection Styling */
+::selection {
+    background: var(--nike-red);
+    color: var(--nike-white);
+}
+
+/* Image Hover Effects */
+.img-zoom {
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+.img-zoom img {
+    transition: var(--transition-smooth);
+}
+
+.img-zoom:hover img {
+    transform: scale(1.08);
+}
+
+/* Badge */
+.badge-new {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 6px 14px;
+    background: var(--nike-gradient);
+    color: var(--nike-white);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-radius: 20px;
+    z-index: 10;
+}
+
+/* Modal Premium Style */
+.modal-premium .modal-content {
+    border: none;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+.modal-premium .modal-header {
+    border-bottom: none;
+    padding: 24px 24px 0;
+}
+
+.modal-premium .modal-body {
+    padding: 24px;
+}
+
+.modal-premium .modal-footer {
+    border-top: none;
+    padding: 0 24px 24px;
+}
+
+/* Input Styling */
+.input-premium {
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 1rem;
+    transition: var(--transition-fast);
+}
+
+.input-premium:focus {
+    border-color: var(--nike-red);
+    box-shadow: 0 0 0 4px rgba(250, 84, 0, 0.1);
+    outline: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 1.75rem;
+    }
+    
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .fab-cart {
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+    }
+}
+
+/* Marquee for promotions */
+.marquee {
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.marquee-content {
+    display: inline-block;
+    animation: marquee 20s linear infinite;
+}
+
+@keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* Parallax effect */
+.parallax {
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+/* Cursor effect */
+.cursor-glow {
+    cursor: pointer;
+}
+
+.cursor-glow:hover {
+    filter: brightness(1.1);
+}

@@ -1,0 +1,22 @@
+[project]
+name = "nike-eshop"
+version = "1.0.0"
+description = "Nike E-Shop 電商網站 - 使用 Flask 與 Stripe 付款整合"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "appfromape", email = "appfromape@example.com" }
+]
+keywords = ["flask", "stripe", "e-commerce", "nike"]
+
+dependencies = [
+    "flask>=3.0.0",
+    "stripe>=8.0.0",
+]
+
+[project.scripts]
+start = "python main.py"
+
+[tool.uv]
+dev-dependencies = []
